@@ -19,4 +19,12 @@ imagens:
     legenda: O orçamento guiado no celular.
     largura: 780
     altura: 1688
+  - src: projetos/marmoraria-itajuba/pedras.webp
+    legenda: O catálogo de pedras.
+    largura: 900
+    altura: 563
+  - src: projetos/marmoraria-itajuba/galeria.webp
+    legenda: A galeria de fotos.
+    largura: 900
+    altura: 563
 ---

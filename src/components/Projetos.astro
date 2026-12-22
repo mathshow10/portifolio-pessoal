@@ -67,7 +67,7 @@ const origem = (u?: string) => (!u ? '' : u.includes('gitlab.com') ? 'GitLab' : 
               {d.imagens.length > 0 && (
                 <div class:list={['telas', { 'so-celular': noCelular }]}>
                   {d.imagens.map((img) => (
-                    <figure style={`--forma: ${(img.largura / img.altura).toFixed(3)}`} class:list={{ larga: img.largura > 900 }}>
+                    <figure style={`--forma: ${(img.largura / img.altura).toFixed(3)}`} class:list={{ larga: img.largura > 900, alta: d.imagens.length > 3 && img.altura > img.largura }}>
                       <a href={url(`/${img.src}`)} target="_blank" rel="noopener">
                         <img src={url(`/${img.src}`)} alt={img.legenda} width={img.largura} height={img.altura} loading="lazy" decoding="async" />
                       </a>
@@ -163,6 +163,10 @@ const origem = (u?: string) => (!u ? '' : u.includes('gitlab.com') ? 'GitLab' : 
   }
   .telas .larga {
     grid-column: span 2;
+  }
+  /* Com quatro imagens, a tela de celular ocupa a altura das duas linhas ao lado dela. */
+  .telas .alta {
+    grid-row: span 2;
   }
   .so-celular {
     display: none;
