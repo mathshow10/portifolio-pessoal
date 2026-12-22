@@ -10,7 +10,7 @@ destaques:
   - As fotos ganham versões menores sozinhas, para abrir rápido no celular.
   - Uma verificação automática confere links, imagens, títulos e descrições antes de publicar.
 stack: [Eleventy, JavaScript, HTML, CSS]
-demo: https://marmoraria-itajuba.matheuslencione.workers.dev/
+demo: https://marmorariaitajuba.com.br/
 textoDemo: Abrir o site
 imagens:
   - src: projetos/marmoraria-itajuba/inicio.webp
