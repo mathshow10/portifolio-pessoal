@@ -19,6 +19,8 @@ const projetos = defineCollection({
     stack: z.array(z.string()).default([]),
     repositorio: z.url().optional(),
     demo: z.url().optional(),
+    // Texto do link de `demo`, para quando ele é o site de verdade
+    textoDemo: z.string().default('Abrir a demonstração'),
     // Demonstração dentro do cartão: 'leitura-de-tela' (LeituraDeTela.astro) ou 'celular' (abre o link de `demo`)
     experimente: z.enum(['leitura-de-tela', 'celular']).optional(),
     // Capturas de tela (arquivos em public/). Só aparecem nos cartões principais.

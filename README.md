@@ -67,6 +67,7 @@ destaques:                        # só aparecem nos cartões principais
 stack: [Python, FastAPI]
 repositorio: https://gitlab.com/mathshow10/meu-projeto   # GitHub ou GitLab
 demo: https://exemplo.com         # opcional: link "Abrir a demonstração"
+textoDemo: Abrir o site           # opcional: troca o texto desse link
 imagens:                          # opcional, só nos cartões principais
   - src: projetos/meu-projeto/tela.png   # arquivo dentro de public/
     legenda: O que aparece na imagem.

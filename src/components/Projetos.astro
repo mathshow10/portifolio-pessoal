@@ -43,7 +43,7 @@ const origem = (u?: string) => (!u ? '' : u.includes('gitlab.com') ? 'GitLab' : 
                   <div class="links">
                     {d.demo && (
                       <a class="repo mono" href={d.demo} target="_blank" rel="noopener">
-                        Abrir a demonstração <Icone nome="seta" />
+                        {d.textoDemo} <Icone nome="seta" />
                       </a>
                     )}
                     {d.repositorio && (

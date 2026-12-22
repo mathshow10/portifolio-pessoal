@@ -25,7 +25,7 @@ export async function gerarCV(site?: URL): Promise<string> {
     if (d.destaques.length) l.push('');
     if (d.stack.length) l.push(`Tecnologias: ${d.stack.join(', ')}`);
     if (d.repositorio) l.push(`Código: ${d.repositorio}`);
-    if (d.demo) l.push(`Demonstração: ${d.demo}`);
+    if (d.demo) l.push(`No ar: ${d.demo}`);
     l.push('');
   }
   l.push('## Habilidades', '');
