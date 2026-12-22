@@ -1,7 +1,7 @@
 ---
 titulo: Payments API
 categoria: principal
-ordem: 2
+ordem: 3
 contexto: FEPI · Labs de Ferramentas Web
 frase: API REST de clientes em Java e Spring Boot, com MySQL e o esquema do banco versionado por migrações.
 destaques:

@@ -1,6 +1,7 @@
 ---
 import { perfil } from '../data/perfil';
 import { url } from '../scripts/url';
+import Icone from './Icone.astro';
 import ThemeToggle from './ThemeToggle.astro';
 
 const itens = [
@@ -24,8 +25,14 @@ const itens = [
     </nav>
     <div class="acoes">
       <ThemeToggle />
+      <button class="abrir" type="button" popovertarget="menu" aria-label="Menu"><Icone nome="menu" /></button>
     </div>
   </div>
+  <nav id="menu" popover aria-label="Menu">
+    <ul>
+      {itens.map((i) => <li><a href={url(`/#${i.id}`)}>{i.nome}</a></li>)}
+    </ul>
+  </nav>
 </header>
 
 <style>
@@ -66,34 +73,76 @@ const itens = [
   .marca:hover .logo {
     transform: translateY(-1px) rotate(-4deg);
   }
-  nav ul {
+  .bar nav ul {
     display: flex;
     gap: 28px;
   }
-  nav a {
+  .bar nav a {
     color: var(--muted);
     font-size: 0.9375rem;
     transition: color 0.2s;
   }
-  nav a:hover,
-  nav a.ativo {
+  .bar nav a:hover,
+  .bar nav a.ativo {
     color: var(--ink);
   }
   .acoes {
     display: flex;
     justify-content: flex-end;
+    gap: 4px;
+  }
+  .abrir {
+    display: none;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: transparent;
+    color: var(--ink);
+    cursor: pointer;
+  }
+  .abrir :global(svg) {
+    width: 20px;
+    height: 20px;
+  }
+  #menu {
+    inset: calc(var(--header-h) + 8px) 16px auto auto;
+    width: min(240px, 100vw - 32px);
+    margin: 0;
+    padding: 8px;
+    border: 1px solid var(--line-strong);
+    border-radius: 14px;
+    background: var(--surface);
+    color: var(--ink);
+    box-shadow: 0 16px 40px rgb(0 0 0 / 0.18);
+  }
+  #menu a {
+    display: block;
+    padding: 12px 14px;
+    border-radius: 8px;
+  }
+  #menu a:hover {
+    background: var(--accent-soft);
   }
   @media (max-width: 760px) {
     .bar {
       grid-template-columns: 1fr auto;
     }
-    nav {
+    .bar nav {
       display: none;
+    }
+    .abrir {
+      display: grid;
     }
   }
 </style>
 
 <script>
+  const menu = document.getElementById('menu');
+  menu?.addEventListener('click', (e) => (e.target as Element).closest('a') && menu.hidePopover());
+
   const links = document.querySelectorAll<HTMLAnchorElement>('[data-nav]');
   const secoes = [...links]
     .map((a) => document.getElementById(a.dataset.nav!))

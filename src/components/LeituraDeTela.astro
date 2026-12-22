@@ -1,0 +1,415 @@
+---
+/**
+ * Demonstração do Auxiliador: a leitura de tela dele, refeita em JavaScript, em cima de um jogo inventado.
+ * Quem lê está em src/scripts/leitura/ler.ts e quem desenha a cena, em src/scripts/leitura/cena.ts.
+ */
+---
+
+<div class="leitura" data-leitura>
+  <div class="cena">
+    <canvas width="1200" height="675" role="img" aria-label="Cena de um jogo inventado, com barras de vida e mana no canto e um retângulo em volta da maçã que o programa encontrou"></canvas>
+    <dl class="mono">
+      <div><dt>Barras</dt><dd data-barras>–</dd></div>
+      <div><dt>Maçã</dt><dd data-maca>–</dd></div>
+      <div><dt>Busca</dt><dd data-busca>–</dd></div>
+      <div><dt>Tecla</dt><dd data-tecla aria-live="polite">nenhuma até agora</dd></div>
+    </dl>
+  </div>
+
+  <div class="lado">
+    <div class="texto">
+      <h4>Teste a leitura de tela</h4>
+      <p>Arraste a vida para baixo de 50%, ou toque na cena para mudar a maçã de lugar. O programa só enxerga a imagem.</p>
+    </div>
+    <div class="controles">
+      <label>
+        <span>Vida <small>abaixo de 50%, aperta F1</small></span>
+        <input class="vida" type="range" min="4" max="100" value="72" data-vida />
+      </label>
+      <label>
+        <span>Mana <small>abaixo de 20%, aperta F2</small></span>
+        <input class="mana" type="range" min="0" max="100" value="64" data-mana />
+      </label>
+      <label class="opcao"><input type="checkbox" data-mapa /> Mostrar o que parece com a maçã</label>
+      <button class="btn" type="button" data-mudar>Mudar a maçã de lugar</button>
+    </div>
+    <p class="nota">O jogo é inventado e foi desenhado para esta página. As contas são as do programa, refeitas em JavaScript.</p>
+  </div>
+</div>
+
+<style>
+  .leitura {
+    display: grid;
+    grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr);
+    gap: 32px;
+    align-items: start;
+  }
+  .cena,
+  .lado {
+    display: grid;
+    gap: 18px;
+  }
+  canvas {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    border-radius: 12px;
+    background: #2c4136;
+    cursor: crosshair;
+    /* No celular o dedo continua rolando a página para cima e para baixo. */
+    touch-action: pan-y;
+  }
+  .texto {
+    display: grid;
+    gap: 6px;
+  }
+  h4 {
+    margin: 0;
+    font-size: 1.0625rem;
+    font-weight: 600;
+    letter-spacing: -0.015em;
+  }
+  .texto p {
+    color: var(--muted);
+    font-size: 0.9375rem;
+  }
+  .nota {
+    color: var(--subtle);
+    font-size: 0.8125rem;
+    line-height: 1.45;
+  }
+  .controles {
+    display: grid;
+    gap: 14px;
+    font-size: 0.875rem;
+  }
+  .controles label {
+    display: grid;
+    gap: 6px;
+  }
+  .controles span {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    font-weight: 500;
+  }
+  small {
+    color: var(--subtle);
+    font-size: 0.8125rem;
+    font-weight: 400;
+  }
+  input[type='range'] {
+    width: 100%;
+    margin: 0;
+    cursor: pointer;
+  }
+  .vida {
+    accent-color: #d8403f;
+  }
+  .mana {
+    accent-color: #6a62e4;
+  }
+  .controles .opcao {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    width: fit-content;
+    color: var(--muted);
+    cursor: pointer;
+  }
+  .opcao input {
+    width: 16px;
+    height: 16px;
+    margin: 0;
+    accent-color: var(--accent);
+  }
+  .controles .btn {
+    justify-self: start;
+    height: 36px;
+    font-size: 0.875rem;
+  }
+  dl {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+    gap: 8px 24px;
+    font-size: 0.75rem;
+    line-height: 1.5;
+  }
+  dl > div {
+    display: grid;
+    grid-template-columns: 50px minmax(0, 1fr);
+  }
+  dt {
+    color: var(--subtle);
+  }
+  @media (max-width: 860px) {
+    /* No celular: explicação, cena, o que foi lido e, por último, os controles. */
+    .leitura {
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 18px;
+    }
+    .cena,
+    .lado {
+      display: contents;
+    }
+    canvas {
+      order: 1;
+      min-width: 0;
+    }
+    dl {
+      order: 2;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 4px;
+    }
+    .controles {
+      order: 3;
+    }
+    .nota {
+      order: 4;
+    }
+  }
+</style>
+
+<script>
+  import { Localizador, comparar, lerMana, lerVida, type Imagem } from '../scripts/leitura/ler';
+  import { ALTURA, BARRA_MANA, BARRA_VIDA, HEROI, LARGURA, PAINEL, desenhar, referencia } from '../scripts/leitura/cena';
+
+  const LIMITE = 0.8; // semelhança mínima para dizer que achou
+  const VIDA_MINIMA = 0.5;
+  const MANA_MINIMA = 0.2;
+  const ENTRE_TECLAS = 1100; // o jogo aceita uma ação por segundo, mais ou menos
+  const LUGARES = [[52, 98], [196, 58], [138, 112], [28, 82], [150, 32], [214, 92], [146, 76]];
+
+  const numero = (n: number, casas = 0) => n.toLocaleString('pt-BR', { minimumFractionDigits: casas, maximumFractionDigits: casas });
+  const tempo = (ms: number) => (ms < 1 ? 'menos de 1\u00a0ms' : `${numero(ms)}\u00a0ms`);
+  const calmo = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function iniciar(raiz: HTMLElement, tela: HTMLCanvasElement) {
+    const pegar = <T extends HTMLElement>(nome: string) => raiz.querySelector<T>(`[data-${nome}]`)!;
+    const barraVida = pegar<HTMLInputElement>('vida');
+    const barraMana = pegar<HTMLInputElement>('mana');
+    const comMapa = pegar<HTMLInputElement>('mapa');
+    const ctx = tela.getContext('2d')!;
+    const pequena = new OffscreenCanvas(LARGURA, ALTURA);
+    const pixels = pequena.getContext('2d')!;
+    const escala = tela.width / LARGURA;
+
+    const ref = referencia();
+    const localizador = new Localizador(ref, LIMITE, 12);
+    const cena = { vida: Number(barraVida.value), mana: Number(barraMana.value), maca: { x: 146, y: 76 } };
+    let achado: ReturnType<Localizador['buscar']>;
+    let imagem: Imagem;
+    let lido = { vida: 0, mana: 0 };
+    let quadro = 0;
+    let segurando = false;
+    let mexeu = false;
+    let proximaTecla = 0;
+    let acao = 0;
+    let mostrarArea = 0;
+    let tecla = { nome: '', ate: 0 };
+
+    /* ---------- olhar: só os pixels entram aqui ---------- */
+    function olhar() {
+      quadro = 0;
+      imagem = desenhar(cena);
+      lido = { vida: lerVida(imagem, BARRA_VIDA), mana: lerMana(imagem, BARRA_MANA) };
+      const inicio = performance.now();
+      achado = localizador.buscar(imagem);
+      const ms = performance.now() - inicio;
+      if (achado.telaToda) {
+        mostrarArea = performance.now() + 900;
+        setTimeout(pintar, 920);
+      }
+      pintar();
+      pegar('barras').textContent = `vida ${numero(lido.vida * 100)}%, mana ${numero(lido.mana * 100)}%`;
+      pegar('maca').textContent = achado.achou
+        ? `x ${achado.x}, y ${achado.y}, semelhança ${numero(achado.semelhanca, 2)}`
+        : `não achei, algo está na frente (${numero(achado.semelhanca, 2)})`;
+      pegar('busca').textContent = `${achado.telaToda ? 'na tela toda' : 'em volta da última posição'}, ${tempo(ms)}`;
+      decidir();
+    }
+    const atualizar = () => {
+      quadro ||= requestAnimationFrame(olhar);
+    };
+
+    /* ---------- decidir e agir ---------- */
+    function decidir() {
+      clearTimeout(acao);
+      if (segurando) return;
+      const nome = lido.mana < MANA_MINIMA ? 'F2' : lido.vida < VIDA_MINIMA ? 'F1' : '';
+      if (nome) acao = window.setTimeout(() => apertar(nome), Math.max(500, proximaTecla - performance.now()));
+    }
+    function apertar(nome: string) {
+      proximaTecla = performance.now() + ENTRE_TECLAS;
+      tecla = { nome, ate: performance.now() + 900 };
+      setTimeout(pintar, 920);
+      const cura = nome === 'F1';
+      pegar('tecla').textContent = cura
+        ? `F1, magia de cura, com a vida em ${numero(lido.vida * 100)}%`
+        : `F2, poção de mana, com a mana em ${numero(lido.mana * 100)}%`;
+      if (cura) cena.mana = Math.max(0, cena.mana - 18);
+      const alvo = Math.min(100, (cura ? cena.vida : cena.mana) + 46);
+      const passo = () => {
+        const valor = calmo ? alvo : Math.min(alvo, (cura ? cena.vida : cena.mana) + 6);
+        if (cura) cena.vida = valor;
+        else cena.mana = valor;
+        barraVida.value = String(cena.vida);
+        barraMana.value = String(cena.mana);
+        atualizar();
+        if (valor < alvo && !segurando) setTimeout(passo, 40);
+      };
+      passo();
+    }
+
+    /* ---------- pintar: a cena e, por cima, o que o programa entendeu ---------- */
+    function etiqueta(texto: string, x: number, y: number, css: number, fundo = '#0d0f13e6', letra = '#eceef2') {
+      ctx.font = `500 ${11 * css}px "Geist Mono Variable", ui-monospace, monospace`;
+      const w = ctx.measureText(texto).width + 12 * css;
+      const h = 19 * css;
+      const px = Math.max(4 * css, Math.min(tela.width - w - 4 * css, x));
+      ctx.fillStyle = fundo;
+      ctx.beginPath();
+      ctx.roundRect(px, y, w, h, 5 * css);
+      ctx.fill();
+      ctx.fillStyle = letra;
+      ctx.textBaseline = 'middle';
+      ctx.fillText(texto, px + 6 * css, y + h / 2 + css * 0.5);
+    }
+    function pintarMapa() {
+      const { mapa, colunas, linhas } = comparar(imagem, ref, { x: 0, y: 0, w: LARGURA, h: ALTURA });
+      const calor = new ImageData(LARGURA, ALTURA);
+      for (let j = 0; j < linhas; j++)
+        for (let i = 0; i < colunas; i++) {
+          const forca = Math.max(0, (mapa[j * colunas + i] - 0.1) / 0.9);
+          calor.data.set([110 + 145 * forca, 140 + 115 * forca, 255, 255 * forca], ((j + (ref.height >> 1)) * LARGURA + i + (ref.width >> 1)) * 4);
+        }
+      ctx.fillStyle = 'rgb(9 11 16 / 0.62)';
+      ctx.fillRect(0, 0, tela.width, tela.height);
+      pixels.putImageData(calor, 0, 0);
+      ctx.drawImage(pequena, 0, 0, tela.width, tela.height);
+    }
+    function pintar() {
+      const css = tela.width / (tela.clientWidth || tela.width);
+      const agora = performance.now();
+      pixels.putImageData(new ImageData(imagem.data, LARGURA, ALTURA), 0, 0);
+      ctx.imageSmoothingEnabled = false;
+      ctx.drawImage(pequena, 0, 0, tela.width, tela.height);
+      if (comMapa.checked) pintarMapa();
+
+      // barras: um risco onde a cor termina e o valor ao lado
+      for (const [barra, valor, nome] of [[BARRA_VIDA, lido.vida, 'vida'], [BARRA_MANA, lido.mana, 'mana']] as const) {
+        ctx.fillStyle = '#fff';
+        ctx.fillRect((barra.x + barra.w * valor) * escala - css, (barra.y - 1.5) * escala, 2 * css, (barra.h + 3) * escala);
+        const y = nome === 'vida' ? barra.y * escala + 11 * css - 19 * css : barra.y * escala + 14 * css - 7 * css;
+        etiqueta(`${nome} ${numero(valor * 100)}%`, (PAINEL.x + PAINEL.w + 3) * escala, Math.max(3 * css, y), css);
+      }
+
+      // onde procurou
+      ctx.setLineDash([5 * css, 4 * css]);
+      ctx.lineWidth = 1.5 * css;
+      ctx.strokeStyle = 'rgb(169 187 255 / 0.85)';
+      if (!achado.telaToda) {
+        const { x, y, w, h } = achado.area;
+        ctx.strokeRect(x * escala, y * escala, w * escala, h * escala);
+      } else if (agora < mostrarArea) {
+        ctx.strokeRect(3 * css, 3 * css, tela.width - 6 * css, tela.height - 6 * css);
+      }
+      ctx.setLineDash([]);
+
+      // o que achou
+      if (achado.achou) {
+        const x = (achado.x - 1) * escala;
+        const y = (achado.y - 1) * escala;
+        const w = (ref.width + 2) * escala;
+        const h = (ref.height + 2) * escala;
+        ctx.lineWidth = 2.5 * css;
+        ctx.strokeStyle = '#a9bbff';
+        ctx.beginPath();
+        ctx.roundRect(x, y, w, h, 4 * css);
+        ctx.stroke();
+        const emCima = y - 23 * css;
+        etiqueta(`maçã ${numero(achado.semelhanca, 2)}`, x, emCima > 2 * css ? emCima : y + h + 4 * css, css, '#a9bbff', '#0d0f13');
+      }
+
+      // a tecla que acabou de apertar
+      if (agora < tecla.ate) {
+        etiqueta(tecla.nome, (HEROI.x + 6) * escala - 13 * css, HEROI.y * escala - 24 * css, css, '#fff', '#12141a');
+      }
+    }
+
+    /* ---------- controles ---------- */
+    for (const [controle, nome] of [[barraVida, 'vida'], [barraMana, 'mana']] as const) {
+      controle.addEventListener('pointerdown', () => (segurando = true));
+      controle.addEventListener('input', () => {
+        mexeu = true;
+        cena[nome] = Number(controle.value);
+        atualizar();
+      });
+    }
+    for (const evento of ['pointerup', 'pointercancel'])
+      window.addEventListener(evento, () => {
+        if (!segurando) return;
+        segurando = false;
+        atualizar();
+      });
+    comMapa.addEventListener('change', atualizar);
+
+    function soltarMaca(x: number, y: number) {
+      mexeu = true;
+      const maca = { x: Math.max(0, Math.min(LARGURA - ref.width, Math.round(x))), y: Math.max(0, Math.min(ALTURA - ref.height, Math.round(y))) };
+      // O quadro das barras fica por cima de tudo: embaixo dele a maçã some.
+      if (maca.x < PAINEL.x + PAINEL.w && maca.y < PAINEL.y + PAINEL.h) maca.y = PAINEL.y + PAINEL.h + 1;
+      cena.maca = maca;
+      atualizar();
+    }
+    const naCena = (e: PointerEvent) => {
+      const q = tela.getBoundingClientRect();
+      soltarMaca(((e.clientX - q.left) / q.width) * LARGURA - ref.width / 2, ((e.clientY - q.top) / q.height) * ALTURA - ref.height / 2);
+    };
+    tela.addEventListener('pointerdown', (e) => {
+      tela.setPointerCapture(e.pointerId);
+      naCena(e);
+    });
+    tela.addEventListener('pointermove', (e) => e.buttons && naCena(e));
+    let lugar = 0;
+    pegar('mudar').addEventListener('click', () => {
+      const [x, y] = LUGARES[lugar++ % LUGARES.length];
+      soltarMaca(x, y);
+    });
+
+    new ResizeObserver(() => imagem && pintar()).observe(tela);
+    document.fonts.ready.then(() => imagem && pintar());
+    olhar();
+
+    /** Na primeira vez que a cena aparece, a vida cai sozinha para mostrar o que o programa faz. */
+    return () => {
+      if (calmo) return;
+      setTimeout(() => {
+        if (mexeu) return;
+        cena.vida = 34;
+        barraVida.value = '34';
+        atualizar();
+      }, 900);
+    };
+  }
+
+  const raiz = document.querySelector<HTMLElement>('[data-leitura]');
+  const tela = raiz?.querySelector('canvas');
+  if (raiz && tela) {
+    let apresentar: (() => void) | undefined;
+    const io = new IntersectionObserver(
+      ([e]) => {
+        if (e.isIntersecting) apresentar ??= iniciar(raiz, tela);
+        if (e.intersectionRatio >= 0.7) {
+          apresentar?.();
+          io.disconnect();
+        }
+      },
+      { threshold: [0, 0.7] },
+    );
+    io.observe(tela);
+  }
+</script>

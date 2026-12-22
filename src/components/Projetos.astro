@@ -1,6 +1,8 @@
 ---
 import { getCollection } from 'astro:content';
 import Icone from './Icone.astro';
+import LeituraDeTela from './LeituraDeTela.astro';
+import PainelNoCelular from './PainelNoCelular.astro';
 import { url } from '../scripts/url';
 
 const todos = await getCollection('projetos');
@@ -14,6 +16,7 @@ const origem = (u?: string) => (!u ? '' : u.includes('gitlab.com') ? 'GitLab' : 
   <div class="container">
     <header class="section-head reveal">
       <h2 class="display">Projetos</h2>
+      <p>Dois deles dá para testar aqui mesmo, sem instalar nada.</p>
     </header>
 
     <div class="principais">
@@ -25,28 +28,46 @@ const origem = (u?: string) => (!u ? '' : u.includes('gitlab.com') ? 'GitLab' : 
               {d.destaques.map((t) => <li>{t}</li>)}
             </ul>
           );
+          const noCelular = d.experimente === 'celular' && d.demo;
           return (
             <article class="card reveal" id={`projeto-${p.id}`}>
               <div class="info">
                 {d.contexto && <p class="meta mono">{d.contexto}</p>}
                 <h3>{d.titulo}</h3>
                 <p class="frase">{d.frase}</p>
+                {noCelular && topicos}
                 <div class="rodape">
                   <ul class="chips">
                     {d.stack.map((s) => <li class="chip">{s}</li>)}
                   </ul>
-                  {d.repositorio && (
-                    <a class="repo mono" href={d.repositorio} target="_blank" rel="noopener">
-                      Ver no {origem(d.repositorio)} <Icone nome="seta" />
-                    </a>
-                  )}
+                  <div class="links">
+                    {d.demo && (
+                      <a class="repo mono" href={d.demo} target="_blank" rel="noopener">
+                        Abrir a demonstração <Icone nome="seta" />
+                      </a>
+                    )}
+                    {d.repositorio && (
+                      <a class="repo mono" href={d.repositorio} target="_blank" rel="noopener">
+                        Ver no {origem(d.repositorio)} <Icone nome="seta" />
+                      </a>
+                    )}
+                  </div>
                 </div>
               </div>
-              <div class="lado">{topicos}</div>
+              {noCelular ? (
+                <PainelNoCelular titulo={d.titulo} demo={noCelular} capa={url(`/${d.imagens[0].src}`)} />
+              ) : (
+                <div class="lado">{topicos}</div>
+              )}
+              {d.experimente === 'leitura-de-tela' && (
+                <div class="experimente">
+                  <LeituraDeTela />
+                </div>
+              )}
               {d.imagens.length > 0 && (
-                <div class="telas">
+                <div class:list={['telas', { 'so-celular': noCelular }]}>
                   {d.imagens.map((img) => (
-                    <figure>
+                    <figure style={`--forma: ${(img.largura / img.altura).toFixed(3)}`} class:list={{ larga: img.largura > 900 }}>
                       <a href={url(`/${img.src}`)} target="_blank" rel="noopener">
                         <img src={url(`/${img.src}`)} alt={img.legenda} width={img.largura} height={img.altura} loading="lazy" decoding="async" />
                       </a>
@@ -89,6 +110,7 @@ const origem = (u?: string) => (!u ? '' : u.includes('gitlab.com') ? 'GitLab' : 
 <style>
   .principais {
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
     gap: 16px;
   }
   .card {
@@ -127,14 +149,23 @@ const origem = (u?: string) => (!u ? '' : u.includes('gitlab.com') ? 'GitLab' : 
   .lado > .topicos {
     padding-top: 4px;
   }
-  .telas {
+  .telas,
+  .experimente {
     grid-column: 1 / -1;
+    padding-top: 28px;
+    border-top: 1px solid var(--line);
+  }
+  .telas {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
     align-items: start;
     gap: 16px;
-    padding-top: 28px;
-    border-top: 1px solid var(--line);
+  }
+  .telas .larga {
+    grid-column: span 2;
+  }
+  .so-celular {
+    display: none;
   }
   figure {
     margin: 0;
@@ -188,6 +219,11 @@ const origem = (u?: string) => (!u ? '' : u.includes('gitlab.com') ? 'GitLab' : 
     flex-wrap: wrap;
     gap: 6px;
   }
+  .links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 20px;
+  }
   .repo {
     display: inline-flex;
     align-items: center;
@@ -221,7 +257,7 @@ const origem = (u?: string) => (!u ? '' : u.includes('gitlab.com') ? 'GitLab' : 
   }
   .grade {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 12px;
   }
   .mini {
@@ -272,7 +308,7 @@ const origem = (u?: string) => (!u ? '' : u.includes('gitlab.com') ? 'GitLab' : 
     font-size: 0.75rem;
   }
   @media (max-width: 860px) {
-    /* No celular: texto, tópicos, imagens e, por último, tecnologias e link. */
+    /* No celular: texto, tópicos, demonstração, imagens e, por último, tecnologias e links. */
     .card {
       display: flex;
       flex-direction: column;
@@ -281,16 +317,34 @@ const origem = (u?: string) => (!u ? '' : u.includes('gitlab.com') ? 'GitLab' : 
     .info {
       display: contents;
     }
-    .lado {
+    .lado,
+    .info > .topicos {
       order: 1;
     }
-    .telas {
+    .experimente {
       order: 2;
-      grid-template-columns: 1fr;
-      padding-top: 20px;
+      padding-top: 24px;
+    }
+    /* As imagens viram uma faixa que passa para o lado, para o cartão não ficar comprido demais. */
+    .telas {
+      order: 3;
+      display: flex;
+      margin-inline: -36px;
+      padding: 20px 36px 4px;
+      overflow-x: auto;
+      scroll-snap-type: x proximity;
+      scroll-padding-inline: 36px;
+    }
+    .telas figure {
+      flex: none;
+      width: min(76vw, 340px * var(--forma));
+      scroll-snap-align: start;
+    }
+    .telas .larga {
+      order: 1;
     }
     .rodape {
-      order: 3;
+      order: 4;
     }
     .grade {
       grid-template-columns: 1fr;
@@ -299,6 +353,11 @@ const origem = (u?: string) => (!u ? '' : u.includes('gitlab.com') ? 'GitLab' : 
   @media (max-width: 560px) {
     .card {
       padding: 24px 20px;
+    }
+    .telas {
+      margin-inline: -20px;
+      padding-inline: 20px;
+      scroll-padding-inline: 20px;
     }
     .outros {
       margin-top: 64px;

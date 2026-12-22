@@ -17,8 +17,10 @@ const semProtocolo = (u: string) => u.replace(/^https?:\/\/(www\.)?/, '').replac
 const projetos = (await getCollection('projetos')).sort((a, b) =>
   a.data.categoria === b.data.categoria ? a.data.ordem - b.data.ordem : a.data.categoria === 'principal' ? -1 : 1,
 );
-const principais = projetos.filter((p) => p.data.categoria === 'principal');
-const outros = projetos.filter((p) => p.data.categoria !== 'principal');
+// Os projetos precisam caber em uma folha: três com detalhes, os outros resumidos e sem este site, que já está no contato.
+const principais = projetos.filter((p) => p.data.categoria === 'principal').slice(0, 3);
+const outros = projetos.filter((p) => !principais.includes(p) && p.id !== 'portfolio');
+const frases = (texto: string, quantas: number) => texto.split(/(?<=\.) /).slice(0, quantas).join(' ');
 const iniciais = perfil.nome.split(' ').map((n) => n[0]).slice(0, 2).join('');
 const base = perfil.fatos.find((f) => f.rotulo === 'Base')?.valor.split('·')[0].trim();
 ---
@@ -119,15 +121,15 @@ const base = perfil.fatos.find((f) => f.rotulo === 'Base')?.valor.split('·')[0]
         <section class="projetos">
           <h2>Projetos</h2>
           <div class="linha-do-tempo">
-            {principais.map(({ data: d }) => (
+            {principais.map(({ data: d }, i) => (
               <div class="item">
                 <div class="linha">
                   <h3>{d.titulo}</h3>
                   {d.repositorio && <a class="quando" href={d.repositorio}>{semProtocolo(d.repositorio)}</a>}
                 </div>
                 {d.contexto && <p class="lugar">{d.contexto}</p>}
-                <p>{d.frase}</p>
-                {d.destaques.length > 0 && <ul class="pontos">{d.destaques.map((t) => <li>{t}</li>)}</ul>}
+                <p>{frases(d.frase, 2)}</p>
+                {d.destaques.length > 0 && <ul class="pontos">{d.destaques.slice(0, i === 0 ? 3 : 2).map((t) => <li>{t}</li>)}</ul>}
                 {d.stack.length > 0 && <ul class="chips claro">{d.stack.map((t) => <li>{t}</li>)}</ul>}
               </div>
             ))}
@@ -136,7 +138,7 @@ const base = perfil.fatos.find((f) => f.rotulo === 'Base')?.valor.split('·')[0]
             <ul class="outros">
               {outros.map(({ data: d }) => (
                 <li>
-                  <strong>{d.titulo}</strong>{d.contexto && <span class="ctx"> · {d.contexto}</span>}. {d.frase}{' '}
+                  <strong>{d.titulo}</strong>{d.contexto && <span class="ctx"> · {d.contexto}</span>}. {frases(d.frase, 1)}{' '}
                   {d.stack.length > 0 && <span class="stack">{d.stack.join(' · ')}</span>}
                 </li>
               ))}

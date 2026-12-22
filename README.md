@@ -3,7 +3,7 @@
 Site de portfólio do **Matheus Lencione**: quem sou, trajetória e projetos.
 Minimalista, rápido, com tema claro/escuro e algumas interações discretas.
 
-Feito com [Astro](https://astro.build), CSS puro e quase nenhum JavaScript.
+Feito com [Astro](https://astro.build), CSS puro e pouco JavaScript: tema, menu do celular e a demonstração do Auxiliador.
 
 ## Rodando localmente
 
@@ -26,6 +26,7 @@ Abra http://localhost:4321/portifolio-pessoal/
 | Formação, destaques e idiomas | `src/data/perfil.ts` → `formacao`, `destaques`, `idiomas` |
 | Projetos | `src/content/projetos/*.md` |
 | Cores e fontes | `src/styles/global.css` (variáveis no topo) |
+| Imagem de prévia do link (WhatsApp, LinkedIn) | `public/compartilhar.jpg`, 1200 x 630 |
 
 O currículo em Markdown (`/cv.md`), o currículo em PDF e o bloco "Para recrutadores" são gerados a partir desses mesmos dados.
 
@@ -34,6 +35,8 @@ O currículo em Markdown (`/cv.md`), o currículo em PDF e o bloco "Para recruta
 A página `/cv` é o currículo em formato A4. Na publicação, `npm run pdf` transforma essa página em
 `curriculo-matheus-lencione.pdf`, que é o arquivo aberto pelo botão "Currículo em PDF".
 No `npm run dev` o botão abre a própria página `/cv`, que tem um botão "Salvar como PDF".
+
+Para caber em duas folhas, o PDF mostra os três primeiros projetos com detalhes e resume os outros. O `/cv.md` traz tudo.
 
 Para gerar o PDF no seu computador:
 
@@ -59,6 +62,7 @@ destaques:                        # só aparecem nos cartões principais
   - Outra coisa importante.
 stack: [Python, FastAPI]
 repositorio: https://gitlab.com/mathshow10/meu-projeto   # GitHub ou GitLab
+demo: https://exemplo.com         # opcional: link "Abrir a demonstração"
 imagens:                          # opcional, só nos cartões principais
   - src: projetos/meu-projeto/tela.png   # arquivo dentro de public/
     legenda: O que aparece na imagem.
@@ -66,6 +70,15 @@ imagens:                          # opcional, só nos cartões principais
     altura: 450
 ---
 ```
+
+### Demonstração dentro do cartão
+
+O campo `experimente` coloca uma demonstração no cartão principal:
+
+- `celular`: abre o endereço de `demo` dentro de um celular, depois do clique (`src/components/PainelNoCelular.astro`).
+  Em tela pequena ficam só as imagens e o link.
+- `leitura-de-tela`: a leitura de tela do Auxiliador refeita em JavaScript, em cima de um jogo inventado
+  (`src/components/LeituraDeTela.astro` e `src/scripts/leitura/`).
 
 Para ligar o projeto a uma experiência, coloque o nome do arquivo (sem `.md`) em `projetos` dentro de `experiencias`.
 

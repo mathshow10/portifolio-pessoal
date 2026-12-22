@@ -1,0 +1,84 @@
+---
+/** Página de um projeto rodando dentro de um celular. Só carrega depois do clique; em tela pequena, some (abre pelo link). */
+interface Props {
+  titulo: string;
+  demo: string;
+  capa: string;
+}
+const { titulo, demo, capa } = Astro.props;
+---
+
+<div class="celular" data-celular={demo} data-titulo={titulo}>
+  <div class="tela">
+    <img src={capa} alt="" width="390" height="844" loading="lazy" decoding="async" />
+    <button class="btn primary" type="button">Usar aqui</button>
+  </div>
+  <p>A página de verdade, com dados inventados. Dá para clicar em tudo.</p>
+</div>
+
+<style>
+  .celular {
+    --escala: 0.8;
+    display: grid;
+    justify-items: center;
+    gap: 14px;
+  }
+  .tela {
+    position: relative;
+    width: calc(390px * var(--escala) + 16px);
+    height: calc(720px * var(--escala) + 16px);
+    overflow: hidden;
+    border: 8px solid #1b1e26;
+    border-radius: 34px;
+    background: #1b1e26;
+    box-shadow: 0 0 0 1px var(--line-strong), 0 18px 40px rgb(0 0 0 / 0.16);
+  }
+  img,
+  .tela :global(iframe) {
+    border-radius: 26px;
+  }
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top;
+  }
+  .tela :global(iframe) {
+    width: 390px;
+    height: 720px;
+    border: 0;
+    transform: scale(var(--escala));
+    transform-origin: 0 0;
+  }
+  .btn {
+    position: absolute;
+    left: 50%;
+    bottom: 28px;
+    transform: translateX(-50%);
+    box-shadow: 0 6px 20px rgb(0 0 0 / 0.28);
+  }
+  p {
+    max-width: 34ch;
+    color: var(--subtle);
+    font-size: 0.8125rem;
+    line-height: 1.45;
+    text-align: center;
+  }
+  @media (max-width: 860px) {
+    .celular {
+      display: none;
+    }
+  }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-celular]').forEach((c) =>
+    c.querySelector('button')?.addEventListener('click', () => {
+      const quadro = document.createElement('iframe');
+      quadro.src = c.dataset.celular!;
+      quadro.title = c.dataset.titulo!;
+      c.querySelector('.tela')!.replaceChildren(quadro);
+      quadro.focus();
+    }),
+  );
+</script>

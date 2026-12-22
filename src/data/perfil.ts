@@ -79,9 +79,9 @@ export const experiencias: Experiencia[] = [
 export const habilidades = [
   { area: 'Linguagens', itens: ['Python', 'JavaScript', 'Java', 'SQL', 'HTML', 'CSS', 'Dart'] },
   { area: 'Back-end & dados', itens: ['Spring Boot', 'REST', 'JPA', 'MySQL', 'Flyway', 'Lombok'] },
-  { area: 'Front-end & mobile', itens: ['Layout responsivo', 'Flexbox & Grid', 'Astro', 'Flutter'] },
-  { area: 'IA & automação', itens: ['Integração com a API do Gemini', 'Automação de tarefas em Python', 'Excel avançado'] },
-  { area: 'Ferramentas', itens: ['Git', 'GitHub', 'GitLab', 'VS Code', 'Figma'] },
+  { area: 'Front-end & mobile', itens: ['Layout responsivo', 'Flexbox & Grid', 'Astro', 'Extensão do Chrome', 'Flutter'] },
+  { area: 'IA & automação', itens: ['Integração com a API do Gemini', 'OpenCV e OCR', 'Automação de tarefas em Python', 'Excel avançado'] },
+  { area: 'Ferramentas', itens: ['Git', 'GitHub', 'GitHub Actions', 'GitLab', 'Testes automatizados', 'VS Code', 'Figma'] },
 ];
 
 export const formacao = [
