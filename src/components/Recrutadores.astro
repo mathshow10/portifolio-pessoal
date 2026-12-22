@@ -16,7 +16,7 @@ const projetos = (await getCollection('projetos'))
   .map(({ data: d }) => `- ${d.titulo} (${d.stack.join(', ')}): ${d.repositorio}`)
   .join('\n');
 const pedido = [
-  `Estou avaliando ${perfil.nome} para uma vaga. Ele é desenvolvedor full stack em início de carreira, com foco em IA e automação: estuda ${formacao[0].curso} na ${formacao[0].lugar} (${formacao[0].periodo}) e hoje trabalha com suporte técnico na ${perfil.empresaAtual}.`,
+  `Estou avaliando ${perfil.nome} para uma vaga. Ele é desenvolvedor em início de carreira, com foco em automação. Estuda ${formacao[0].curso} na ${formacao[0].lugar} (${formacao[0].periodo}) e hoje trabalha com suporte técnico na ${perfil.empresaAtual}.`,
   `Leia o portfólio e o currículo dele:\n- Portfólio: ${base.href}\n- Currículo em texto: ${new URL('cv.md', base).href}`,
   `Abra também os repositórios dos projetos. Alguns estão no GitLab, então use os links diretos:\n${projetos}`,
   [github && `GitHub: ${github}`, gitlab && `GitLab: ${gitlab}`].filter(Boolean).join(' · '),

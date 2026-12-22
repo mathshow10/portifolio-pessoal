@@ -13,7 +13,7 @@ interface Props {
 }
 
 const {
-  titulo = `${perfil.nome} · Desenvolvedor Full Stack`,
+  titulo = `${perfil.nome} · ${perfil.cargo}`,
   descricao = perfil.apresentacao.split('. ').slice(0, 2).join('. ') + '.',
   oculta = false,
 } = Astro.props;

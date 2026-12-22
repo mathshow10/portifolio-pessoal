@@ -5,7 +5,7 @@
 
 export const perfil = {
   nome: 'Matheus Lencione',
-  cargo: 'Desenvolvedor Full Stack · IA & Automação',
+  cargo: 'Desenvolvedor com foco em automação',
   empresaAtual: 'DFATO GAMES',
 
   /**
@@ -15,11 +15,11 @@ export const perfil = {
   foto: 'foto.jpg',
 
   // Título principal. A segunda parte aparece em itálico, na cor de destaque.
-  titulo: 'Desenvolvedor em formação,',
-  tituloDestaque: 'focado em automação.',
+  titulo: 'Crio ferramentas que cuidam do',
+  tituloDestaque: 'trabalho repetitivo.',
 
   apresentacao:
-    'Faço suporte técnico de um jogo online na DFATO GAMES e curso Análise e Desenvolvimento de Sistemas na FEPI. Do dia a dia nos tickets saiu o Painel de Suporte, uma ferramenta em Python que uso para responder mais rápido. Antes, na UNIFEI, participei do projeto de drones autônomos da Black Bee Drones para a competição IMAV.',
+    'Faço suporte técnico de um jogo online na DFATO GAMES, onde criei o Painel de Suporte para automatizar as tarefas que se repetem no atendimento. Nos meus projetos uso Python e JavaScript. Na FEPI, onde curso Análise e Desenvolvimento de Sistemas, trabalho com Java, Spring Boot e MySQL. A automação vem de antes: estudei Engenharia de Controle e Automação na UNIFEI e participei do projeto de drones autônomos da Black Bee Drones.',
 
   fatos: [
     { rotulo: 'Agora', valor: 'Suporte técnico na DFATO GAMES' },
@@ -54,7 +54,7 @@ export const experiencias: Experiencia[] = [
     cargo: 'Suporte técnico',
     lugar: 'DFATO GAMES',
     descricao:
-      'Suporte a um jogo online: manutenção, testes de software e atendimento técnico aos jogadores. Uso o que vejo nos tickets para criar ferramentas que deixam o atendimento mais rápido.',
+      'Suporte a um jogo online: atendimento técnico aos jogadores, testes de software e manutenção. Criei o Painel de Suporte, que uso no atendimento para achar a resposta certa, colar já formatada e resumir a conversa com IA.',
     projetos: ['painel-suporte'],
   },
   {
@@ -63,8 +63,8 @@ export const experiencias: Experiencia[] = [
     cargo: 'Projetos acadêmicos',
     lugar: 'FEPI',
     descricao:
-      'Nas disciplinas do curso de Análise e Desenvolvimento de Sistemas construo APIs REST em Java, apps mobile em equipe e páginas responsivas, sempre versionando no Git.',
-    projetos: ['api-payments', 'consulta-cep', 'laboratorio-front-end'],
+      'Nas disciplinas do curso de Análise e Desenvolvimento de Sistemas, construí uma API REST em Java com Spring Boot e MySQL, participei de um app mobile em equipe e fiz páginas responsivas, tudo versionado no Git.',
+    projetos: ['api-payments', 'laboratorio-front-end', 'consulta-cep'],
   },
   {
     periodo: '2019 – 2020',
@@ -76,12 +76,14 @@ export const experiencias: Experiencia[] = [
   },
 ];
 
+/** A automação vem primeiro porque é o foco. Em "Outros conhecimentos" fica o que ainda não dá para ver no código dos projetos. */
 export const habilidades = [
-  { area: 'Linguagens', itens: ['Python', 'JavaScript', 'Java', 'SQL', 'HTML', 'CSS', 'Dart'] },
-  { area: 'Back-end & dados', itens: ['Spring Boot', 'REST', 'JPA', 'MySQL', 'Flyway', 'Lombok'] },
-  { area: 'Front-end & mobile', itens: ['Layout responsivo', 'Flexbox & Grid', 'Astro', 'Extensão do Chrome', 'Flutter'] },
-  { area: 'IA & automação', itens: ['Integração com a API do Gemini', 'OpenCV e OCR', 'Automação de tarefas em Python', 'Excel avançado'] },
-  { area: 'Ferramentas', itens: ['Git', 'GitHub', 'GitHub Actions', 'GitLab', 'Testes automatizados', 'VS Code', 'Figma'] },
+  { area: 'Automação', itens: ['Python', 'Tkinter', 'OpenCV', 'OCR', 'Extensão do Chrome', 'Testes automatizados'] },
+  { area: 'Web', itens: ['JavaScript', 'HTML', 'CSS', 'Layout responsivo', 'Astro'] },
+  { area: 'Back-end & dados', itens: ['Java', 'Spring Boot', 'APIs REST', 'JPA', 'SQL', 'MySQL', 'Flyway'] },
+  { area: 'IA', itens: ['Integração com a API do Gemini', 'Desenvolvimento assistido por IA'] },
+  { area: 'Ferramentas', itens: ['Git', 'GitHub', 'GitHub Actions', 'GitLab'] },
+  { area: 'Outros conhecimentos', itens: ['Excel avançado', 'Figma', 'Flutter e Dart'] },
 ];
 
 export const formacao = [
