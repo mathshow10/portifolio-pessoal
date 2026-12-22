@@ -1,5 +1,9 @@
 # Portfólio pessoal
 
+[![Deploy](https://github.com/mathshow10/portifolio-pessoal/actions/workflows/deploy.yml/badge.svg)](https://github.com/mathshow10/portifolio-pessoal/actions/workflows/deploy.yml)
+
+**No ar em https://mathshow10.github.io/portifolio-pessoal/**
+
 Site de portfólio do **Matheus Lencione**: quem sou, trajetória e projetos.
 Minimalista, rápido, com tema claro/escuro e algumas interações discretas.
 
