@@ -42,8 +42,9 @@ const itens = [
     z-index: 50;
     border-bottom: 1px solid var(--line);
     background: color-mix(in srgb, var(--bg) 82%, transparent);
-    backdrop-filter: saturate(160%) blur(12px);
+    /* O -webkit- vem primeiro: na ordem contrária, o build descarta a outra linha. */
     -webkit-backdrop-filter: saturate(160%) blur(12px);
+    backdrop-filter: saturate(160%) blur(12px);
   }
   .bar {
     display: grid;

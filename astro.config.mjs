@@ -8,4 +8,10 @@ export default defineConfig({
   base: '/portifolio-pessoal',
   trailingSlash: 'ignore',
   devToolbar: { enabled: false },
+  vite: {
+    build: {
+      // Mantém o CSS funcionando em navegadores e celulares mais antigos.
+      cssTarget: ['chrome87', 'edge88', 'firefox78', 'safari14', 'ios14'],
+    },
+  },
 });

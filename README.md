@@ -7,7 +7,7 @@ Feito com [Astro](https://astro.build), CSS puro e pouco JavaScript: tema, menu 
 
 ## Rodando localmente
 
-Requisitos: Node.js 20 ou mais recente.
+Requisitos: Node.js 22.23.4 ou mais recente.
 
 ```bash
 npm install

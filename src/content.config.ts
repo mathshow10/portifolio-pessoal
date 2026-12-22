@@ -1,5 +1,6 @@
-import { defineCollection, z } from 'astro:content';
+import { defineCollection } from 'astro:content';
 import { glob } from 'astro/loaders';
+import { z } from 'astro/zod';
 
 const projetos = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/projetos' }),
@@ -16,8 +17,8 @@ const projetos = defineCollection({
     // O que foi feito, em tópicos (só nos cartões principais)
     destaques: z.array(z.string()).default([]),
     stack: z.array(z.string()).default([]),
-    repositorio: z.string().url().optional(),
-    demo: z.string().url().optional(),
+    repositorio: z.url().optional(),
+    demo: z.url().optional(),
     // Demonstração dentro do cartão: 'leitura-de-tela' (LeituraDeTela.astro) ou 'celular' (abre o link de `demo`)
     experimente: z.enum(['leitura-de-tela', 'celular']).optional(),
     // Capturas de tela (arquivos em public/). Só aparecem nos cartões principais.
