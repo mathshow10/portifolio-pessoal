@@ -1,6 +1,6 @@
 ---
 titulo: Laboratório de Front-End
-ordem: 2
+ordem: 1
 contexto: FEPI · Programação Front-End
 frase: Exercícios da disciplina, da estrutura em HTML ao layout responsivo com Flexbox, Grid e media queries.
 stack: [HTML, CSS, Git]

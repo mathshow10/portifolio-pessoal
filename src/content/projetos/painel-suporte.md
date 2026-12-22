@@ -7,11 +7,11 @@ frase: Ferramenta que criei para o meu trabalho de suporte em jogos, para respon
 destaques:
   - "Expansor de atalhos: digitar ;pag em qualquer caixa de texto abre a lista de respostas, e Enter cola o texto formatado."
   - Com Ctrl+F11, lê a mensagem do jogador e sugere a resposta certa, buscando antes em tickets já resolvidos, sem gastar IA.
+  - A extensão do Chrome lê e cola direto no ticket, sem teclas simuladas. Ela resolveu um problema real, porque o anti-cheat do jogo bloqueava a colagem automática.
+  - São mais de 90 testes automáticos, do atalho digitado até o texto colado, com teclado e área de transferência falsos. Rodam no GitHub Actions a cada envio.
   - Com a API do Google Gemini, melhora rascunhos (Ctrl+F10) e resume tickets (Ctrl+F8). E-mails e números longos são trocados por marcadores antes do envio.
-  - Extensão do Chrome que leva tudo isso para o menu do botão direito e cola direto no ticket, sem teclas simuladas (o anti-cheat do jogo bloqueava a colagem automática).
-  - Com Ctrl+F7, monta o reporte de bug para o Discord da equipe, com número do ticket, jogador e mensagem.
   - Ctrl+F9 guarda uma resposta nova no acervo na hora, e o relatório de buscas sem resultado mostra qual resposta ainda falta.
-stack: [Python, Tkinter, Google Gemini, JavaScript, Extensão do Chrome, keyboard, pystray]
+stack: [Python, Tkinter, API do Windows, Google Gemini, JavaScript, Extensão do Chrome, pytest, GitHub Actions]
 repositorio: https://github.com/mathshow10/painel-suporte
 imagens:
   - src: projetos/painel-suporte/expansor.png
