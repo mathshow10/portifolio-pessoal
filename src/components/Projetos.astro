@@ -222,13 +222,14 @@ const origem = (u?: string) => (!u ? '' : u.includes('gitlab.com') ? 'GitLab' : 
   .links {
     display: flex;
     flex-wrap: wrap;
-    gap: 8px 20px;
+    gap: 2px 20px;
   }
   .repo {
     display: inline-flex;
     align-items: center;
     gap: 6px;
     width: fit-content;
+    padding-block: 5px;
     color: var(--accent);
     font-size: 0.8125rem;
   }

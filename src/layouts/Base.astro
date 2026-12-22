@@ -8,13 +8,17 @@ import { url } from '../scripts/url';
 interface Props {
   titulo?: string;
   descricao?: string;
+  /** Para a página de erro: não aparece nos buscadores. */
+  oculta?: boolean;
 }
 
 const {
   titulo = `${perfil.nome} · Desenvolvedor Full Stack`,
   descricao = perfil.apresentacao.split('. ').slice(0, 2).join('. ') + '.',
+  oculta = false,
 } = Astro.props;
-const canonical = new URL(Astro.url.pathname, Astro.site);
+// Com a barra no fim: sem ela, o GitHub Pages redireciona.
+const canonical = new URL(Astro.url.pathname.replace(/\/?$/, '/'), Astro.site);
 // Imagem que aparece ao mandar o link no WhatsApp, LinkedIn etc. (1200 x 630)
 const capa = new URL(url('/compartilhar.jpg'), Astro.site);
 ---
@@ -26,7 +30,7 @@ const capa = new URL(url('/compartilhar.jpg'), Astro.site);
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>{titulo}</title>
     <meta name="description" content={descricao} />
-    <link rel="canonical" href={canonical} />
+    {oculta ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
     <link rel="icon" type="image/svg+xml" href={url('/favicon.svg')} />
     <link rel="alternate" type="text/markdown" href={url('/cv.md')} title="Currículo em Markdown" />
     <meta name="theme-color" content="#0d0f13" media="(prefers-color-scheme: dark)" />
@@ -34,7 +38,7 @@ const capa = new URL(url('/compartilhar.jpg'), Astro.site);
     <meta property="og:type" content="profile" />
     <meta property="og:title" content={titulo} />
     <meta property="og:description" content={descricao} />
-    <meta property="og:url" content={canonical} />
+    {!oculta && <meta property="og:url" content={canonical} />}
     <meta property="og:locale" content="pt_BR" />
     <meta property="og:image" content={capa} />
     <meta property="og:image:width" content="1200" />
