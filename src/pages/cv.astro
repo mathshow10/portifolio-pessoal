@@ -7,7 +7,7 @@ import '@fontsource-variable/geist';
 import '@fontsource-variable/newsreader/opsz.css';
 import '@fontsource-variable/newsreader/opsz-italic.css';
 import { getCollection } from 'astro:content';
-import { perfil, experiencias, habilidades, formacao, destaques, idiomas } from '../data/perfil';
+import { perfil, experiencias, habilidades, formacao, idiomas } from '../data/perfil';
 import { url } from '../scripts/url';
 
 const site = new URL(import.meta.env.BASE_URL.replace(/\/?$/, '/'), Astro.site);
@@ -17,7 +17,7 @@ const semProtocolo = (u: string) => u.replace(/^https?:\/\/(www\.)?/, '').replac
 const projetos = (await getCollection('projetos')).sort((a, b) =>
   a.data.categoria === b.data.categoria ? a.data.ordem - b.data.ordem : a.data.categoria === 'principal' ? -1 : 1,
 );
-// Os projetos precisam caber em uma folha: três com detalhes, os outros resumidos e sem este site, que já está no contato.
+// Três projetos com detalhes, os outros resumidos e sem este site, que já está no contato. O currículo cabe em duas folhas.
 const principais = projetos.filter((p) => p.data.categoria === 'principal').slice(0, 3);
 const outros = projetos.filter((p) => !principais.includes(p) && p.id !== 'portfolio');
 const frases = (texto: string, quantas: number) => texto.split(/(?<=\.) /).slice(0, quantas).join(' ');
@@ -111,13 +111,6 @@ const base = perfil.fatos.find((f) => f.rotulo === 'Base')?.valor.split('·')[0]
           </div>
         </section>
 
-        {destaques.length > 0 && (
-          <section>
-            <h2>Destaques</h2>
-            <ul class="pontos">{destaques.map((d) => <li>{d.texto} ({d.ano})</li>)}</ul>
-          </section>
-        )}
-
         <section class="projetos">
           <h2>Projetos</h2>
           <div class="linha-do-tempo">
@@ -129,7 +122,7 @@ const base = perfil.fatos.find((f) => f.rotulo === 'Base')?.valor.split('·')[0]
                 </div>
                 {d.contexto && <p class="lugar">{d.contexto}</p>}
                 <p>{frases(d.frase, 2)}</p>
-                {d.destaques.length > 0 && <ul class="pontos">{d.destaques.slice(0, i === 0 ? 3 : 2).map((t) => <li>{t}</li>)}</ul>}
+                {d.destaques.length > 0 && <ul class="pontos">{d.destaques.slice(0, i === 0 ? 4 : 2).map((t) => <li>{t}</li>)}</ul>}
                 {d.stack.length > 0 && <ul class="chips claro">{d.stack.map((t) => <li>{t}</li>)}</ul>}
               </div>
             ))}
@@ -255,7 +248,7 @@ const base = perfil.fatos.find((f) => f.rotulo === 'Base')?.valor.split('·')[0]
     object-fit: cover;
   }
   .lateral section {
-    margin-top: 6mm;
+    margin-top: 5mm;
   }
   .lateral h2 {
     margin-bottom: 2.5mm;
@@ -502,10 +495,10 @@ const base = perfil.fatos.find((f) => f.rotulo === 'Base')?.valor.split('·')[0]
       background: none;
       box-shadow: none;
     }
-    .principal .projetos {
-      break-before: page;
-      margin-top: 0;
-      padding-top: 12mm;
+    /* Repete a margem de cima e de baixo em cada folha: o primeiro projeto começa na primeira. */
+    .principal {
+      -webkit-box-decoration-break: clone;
+      box-decoration-break: clone;
     }
   }
 </style>
