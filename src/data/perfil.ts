@@ -54,7 +54,7 @@ export const experiencias: Experiencia[] = [
     cargo: 'Suporte técnico',
     lugar: 'DFATO GAMES',
     descricao:
-      'Suporte a um jogo online: atendimento técnico aos jogadores, testes de software e manutenção. Criei o Painel de Suporte, que uso no atendimento para achar a resposta certa, colar já formatada e resumir a conversa com IA.',
+      'Suporte a um jogo online: atendimento técnico aos jogadores, testes de software e manutenção. Criei o Painel de Suporte, que uso no atendimento para achar a resposta certa, colar já formatada e resumir a conversa.',
     projetos: ['painel-suporte'],
   },
   {
@@ -72,7 +72,7 @@ export const experiencias: Experiencia[] = [
     cargo: 'Projeto de drones autônomos',
     lugar: 'Black Bee Drones · UNIFEI',
     descricao:
-      'Equipe de drones autônomos da UNIFEI. Participei do projeto de drones autônomos para a IMAV (International Micro Air Vehicle Competition), apresentei o projeto na DroneShow, em São Paulo, e dei palestras no SESI, em Florianópolis.',
+      'Participei do projeto de drones autônomos da equipe para a IMAV (International Micro Air Vehicle Competition), apresentei o projeto na DroneShow, em São Paulo, e dei palestras no SESI, em Florianópolis.',
   },
 ];
 

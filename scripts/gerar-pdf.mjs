@@ -13,6 +13,7 @@ import { chromium } from 'playwright';
 const BASE = '/portifolio-pessoal';
 const DIST = fileURLToPath(new URL('../dist/', import.meta.url));
 const SAIDA = join(DIST, 'curriculo-matheus-lencione.pdf');
+const MAXIMO_DE_FOLHAS = 2;
 const tipos = { '.html': 'text/html', '.css': 'text/css', '.js': 'text/javascript', '.svg': 'image/svg+xml', '.woff2': 'font/woff2', '.jpg': 'image/jpeg', '.png': 'image/png' };
 
 // Servidor estático mínimo para o dist/, respeitando o `base` do site.
@@ -35,16 +36,21 @@ await new Promise((ok) => servidor.listen(0, '127.0.0.1', ok));
 const porta = servidor.address().port;
 
 const local = '/opt/pw-browsers/chromium';
-const navegador = await chromium.launch().catch(() => {
-  if (existsSync(local)) return chromium.launch({ executablePath: local });
+// Sem isto, o Linux arredonda a largura de cada letra: o texto fica mais largo que no Windows e pode sobrar uma folha.
+const args = ['--font-render-hinting=none'];
+const navegador = await chromium.launch({ args }).catch(() => {
+  if (existsSync(local)) return chromium.launch({ args, executablePath: local });
   throw new Error('Chromium não encontrado. Rode: npx playwright install chromium');
 });
 try {
   const pagina = await navegador.newPage();
   await pagina.goto(`http://127.0.0.1:${porta}${BASE}/cv/`, { waitUntil: 'networkidle' });
   await pagina.evaluate(() => document.fonts.ready);
-  await pagina.pdf({ path: SAIDA, preferCSSPageSize: true, printBackground: true, tagged: true });
-  console.log(`PDF gerado: ${SAIDA}`);
+  const pdf = await pagina.pdf({ path: SAIDA, preferCSSPageSize: true, printBackground: true, tagged: true });
+  const folhas = pdf.toString('latin1').match(/\/Type\s*\/Page\b/g).length;
+  // O erro para a publicação, e o site continua com o currículo anterior.
+  if (folhas > MAXIMO_DE_FOLHAS) throw new Error(`O currículo ficou com ${folhas} folhas, e o máximo são ${MAXIMO_DE_FOLHAS}. Encurte algum texto.`);
+  console.log(`PDF gerado, com ${folhas} folhas: ${SAIDA}`);
 } finally {
   await navegador.close();
   servidor.close();

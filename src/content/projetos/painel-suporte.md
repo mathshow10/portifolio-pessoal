@@ -8,7 +8,7 @@ destaques:
   - "Expansor de atalhos: digitar ;pag em qualquer caixa de texto abre a lista de respostas, e Enter cola o texto formatado."
   - Com Ctrl+F11, lê a mensagem do jogador e sugere a resposta certa, buscando antes em tickets já resolvidos, sem gastar IA.
   - A extensão do Chrome lê e cola direto no ticket, sem teclas simuladas. Ela resolveu um problema real, porque o anti-cheat do jogo bloqueava a colagem automática.
-  - São mais de 90 testes automáticos, do atalho digitado até o texto colado, com teclado e área de transferência falsos. Rodam no GitHub Actions a cada envio.
+  - São mais de 90 testes automáticos, do atalho digitado até o texto colado. Rodam no GitHub Actions a cada envio.
   - Com a API do Google Gemini, melhora rascunhos (Ctrl+F10) e resume tickets (Ctrl+F8). E-mails e números longos são trocados por marcadores antes do envio.
   - Ctrl+F9 guarda uma resposta nova no acervo na hora, e o relatório de buscas sem resultado mostra qual resposta ainda falta.
 stack: [Python, Tkinter, API do Windows, Google Gemini, JavaScript, Extensão do Chrome, pytest, GitHub Actions]
