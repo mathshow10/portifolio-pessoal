@@ -79,7 +79,7 @@ export const experiencias: Experiencia[] = [
 /** A automação vem primeiro porque é o foco. Em "Outros conhecimentos" fica o que ainda não dá para ver no código dos projetos. */
 export const habilidades = [
   { area: 'Automação', itens: ['Python', 'Tkinter', 'OpenCV', 'OCR', 'Extensão do Chrome', 'Testes automatizados'] },
-  { area: 'Web', itens: ['JavaScript', 'HTML', 'CSS', 'Layout responsivo', 'Astro'] },
+  { area: 'Web', itens: ['JavaScript', 'HTML', 'CSS', 'Layout responsivo', 'Astro', 'Eleventy'] },
   { area: 'Back-end & dados', itens: ['Java', 'Spring Boot', 'APIs REST', 'JPA', 'SQL', 'MySQL', 'Flyway'] },
   { area: 'IA', itens: ['Integração com a API do Gemini', 'Desenvolvimento assistido por IA'] },
   { area: 'Ferramentas', itens: ['Git', 'GitHub', 'GitHub Actions', 'GitLab'] },

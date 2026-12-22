@@ -17,8 +17,9 @@ const semProtocolo = (u: string) => u.replace(/^https?:\/\/(www\.)?/, '').replac
 const projetos = (await getCollection('projetos')).sort((a, b) =>
   a.data.categoria === b.data.categoria ? a.data.ordem - b.data.ordem : a.data.categoria === 'principal' ? -1 : 1,
 );
-// Três projetos com detalhes, os outros resumidos e sem este site, que já está no contato. O currículo cabe em duas folhas.
-const principais = projetos.filter((p) => p.data.categoria === 'principal').slice(0, 3);
+// Projetos com detalhes, nesta ordem. Os outros vão resumidos e sem este site, que já está no contato. O currículo cabe em duas folhas.
+const detalhados = ['painel-suporte', 'marmoraria-itajuba', 'auxiliador', 'api-payments'];
+const principais = detalhados.map((id) => projetos.find((p) => p.id === id)).filter((p) => p !== undefined);
 const outros = projetos.filter((p) => !principais.includes(p) && p.id !== 'portfolio');
 const frases = (texto: string, quantas: number) => texto.split(/(?<=\.) /).slice(0, quantas).join(' ');
 const iniciais = perfil.nome.split(' ').map((n) => n[0]).slice(0, 2).join('');
@@ -114,15 +115,17 @@ const base = perfil.fatos.find((f) => f.rotulo === 'Base')?.valor.split('·')[0]
         <section class="projetos">
           <h2>Projetos</h2>
           <div class="linha-do-tempo">
-            {principais.map(({ data: d }, i) => (
+            {principais.map(({ id, data: d }, i) => (
               <div class="item">
                 <div class="linha">
                   <h3>{d.titulo}</h3>
-                  {d.repositorio && <a class="quando" href={d.repositorio}>{semProtocolo(d.repositorio)}</a>}
+                  {d.repositorio || d.demo
+                    ? <a class="quando" href={d.repositorio ?? d.demo}>{semProtocolo((d.repositorio ?? d.demo)!)}</a>
+                    : <a class="quando" href={`${site.href}#projeto-${id}`}>ver no portfólio</a>}
                 </div>
                 {d.contexto && <p class="lugar">{d.contexto}</p>}
                 <p>{frases(d.frase, 2)}</p>
-                {d.destaques.length > 0 && <ul class="pontos">{d.destaques.slice(0, i === 0 ? 4 : 2).map((t) => <li>{t}</li>)}</ul>}
+                {d.destaques.length > 0 && <ul class="pontos">{d.destaques.slice(0, i < 2 ? 4 : 2).map((t) => <li>{t}</li>)}</ul>}
                 {d.stack.length > 0 && <ul class="chips claro">{d.stack.map((t) => <li>{t}</li>)}</ul>}
               </div>
             ))}

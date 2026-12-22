@@ -40,7 +40,7 @@ A página `/cv` é o currículo em formato A4. Na publicação, `npm run pdf` tr
 `curriculo-matheus-lencione.pdf`, que é o arquivo aberto pelo botão "Currículo em PDF".
 No `npm run dev` o botão abre a própria página `/cv`, que tem um botão "Salvar como PDF".
 
-Para caber em duas folhas, o PDF mostra os três primeiros projetos com detalhes e resume os outros. O `/cv.md` traz tudo.
+Para caber em duas folhas, o PDF mostra com detalhes os projetos da lista `detalhados`, em `src/pages/cv.astro`, e resume os outros. O `/cv.md` traz tudo.
 
 Para gerar o PDF no seu computador:
 
