@@ -6,4 +6,4 @@ dist/
 
 # Só no PC: cópias de segurança e notas de trabalho
 *.bak*
-CLAUDE*.md
+CLAUDE.local.md
