@@ -18,7 +18,7 @@ imagens:
   - src: projetos/painel-suporte/cartao.png
     legenda: Cartão ao lado de um ticket inventado, com a sugestão pronta para conferir e colar.
     largura: 1440
-    altura: 780
+    altura: 621
   - src: projetos/painel-suporte/expansor.png
     legenda: Digitar ;pa em qualquer caixa de texto abre as respostas que começam assim.
     largura: 550
